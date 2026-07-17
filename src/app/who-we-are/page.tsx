@@ -44,7 +44,7 @@ export default function WhoWeArePage() {
         </div>
       </section>
 
-      <section className="section-y border-t border-border">
+      <section className="section-y">
         <div className="container-max">
           <SectionHeading eyebrow="Accreditation" heading="Certified quality, environmental & safety systems" />
           <div className="mt-14 grid gap-6 sm:grid-cols-3">

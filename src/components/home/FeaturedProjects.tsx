@@ -9,7 +9,7 @@ export default function FeaturedProjects() {
   const featured = projects.slice(0, 3);
 
   return (
-    <section className="section-y border-t border-border">
+    <section className="section-y">
       <div className="container-max">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading eyebrow="Selected Work" heading="Recently completed projects" />

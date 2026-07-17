@@ -4,7 +4,7 @@ export default function ClientsMarquee() {
   const track = [...clients, ...clients];
 
   return (
-    <section className="section-y border-t border-border bg-bg-secondary">
+    <section className="section-y bg-bg-secondary">
       <div className="container-max mb-10">
         <p className="eyebrow">Trusted By</p>
       </div>

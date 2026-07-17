@@ -1,19 +1,48 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
 import SectionHeading from "@/components/shared/SectionHeading";
 import RevealOnScroll from "@/components/shared/RevealOnScroll";
-import ImagePlaceholder from "@/components/shared/ImagePlaceholder";
 import { company } from "@/data/content";
 import { aboutSummary } from "@/data/images";
 
 export default function AboutSummary() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"],
+  });
+
+  // Smooth scroll translation offset for parallax
+  const y = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
+
   return (
-    <section className="section-y">
+    <section className="section-y hover-container">
       <div className="container-max grid gap-14 lg:grid-cols-2 lg:items-center">
-        <ImagePlaceholder
-          label="Completed project photography — replace placeholder"
-          src={aboutSummary}
-          alt="Joy First Interiors completed project"
-          className="aspect-[4/5] w-full"
-        />
+        {/* Parent hover target (static wrapper) */}
+        <div
+          ref={containerRef}
+          className="relative aspect-[4/5] w-full"
+        >
+          {/* Child that animates (clip & rotate) */}
+          <div className="absolute inset-0 w-full h-full overflow-hidden hover-clip-rotate">
+            <motion.div
+              style={{ y, scale: 1.3 }}
+              className="absolute inset-0 h-full w-full"
+            >
+              <Image
+                src={aboutSummary}
+                alt="Joy First Interiors completed project"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+                priority
+              />
+            </motion.div>
+          </div>
+        </div>
 
         <div>
           <SectionHeading eyebrow="Who We Are" heading="An interior design partner built on process" />

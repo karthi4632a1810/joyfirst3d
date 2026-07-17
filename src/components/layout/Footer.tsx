@@ -4,7 +4,7 @@ import { company, contact, navLinks } from "@/data/content";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border bg-bg-secondary">
+    <footer className="bg-bg-secondary">
       <div className="container-max section-y">
         <div className="flex flex-col justify-between gap-6 border-b border-border pb-14 md:flex-row md:items-end">
           <h2 className="font-display max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">

@@ -12,8 +12,8 @@ export default function Home() {
       <HeroSlider />
       <AboutSummary />
       <ServicesGrid />
-      <StatsCounters />
       <FeaturedProjects />
+      <StatsCounters />
       <TestimonialsSlider />
       <ClientsMarquee />
     </>

@@ -18,6 +18,9 @@
       "Bash(curl -s -o hvac3.jpg \"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&q=60\")",
       "Bash(curl -s -o hvac4.jpg \"https://images.unsplash.com/photo-1592861956120-e524fc739696?w=300&q=60\")",
       "Bash(curl -s -o hvac5.jpg \"https://images.unsplash.com/photo-1620331311520-246422fd82f9?w=300&q=60\")"
+    ],
+    "deny": [
+      "Agent"
     ]
   }
 }

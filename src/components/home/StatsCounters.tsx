@@ -5,7 +5,7 @@ import { stats } from "@/data/content";
 
 export default function StatsCounters() {
   return (
-    <section className="section-y border-t border-border bg-bg-secondary">
+    <section className="section-y bg-bg-secondary">
       <div className="container-max">
         <StaggerReveal className="grid grid-cols-2 gap-10 md:grid-cols-4">
           {stats.map((stat) => (

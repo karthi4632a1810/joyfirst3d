@@ -11,7 +11,7 @@ import "swiper/css/navigation";
 
 export default function TestimonialsSlider() {
   return (
-    <section className="section-y border-t border-border">
+    <section className="section-y">
       <div className="container-max">
         <SectionHeading eyebrow="What Clients Say" heading="Trusted across every site" />
 

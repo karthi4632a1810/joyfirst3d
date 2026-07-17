@@ -106,7 +106,8 @@ function FloatingLayer({
 function GoldRing({ size, thickness }: { size: number; thickness: number }) {
   const mask = `radial-gradient(farthest-side, transparent calc(100% - ${thickness}px), #000 calc(100% - ${thickness}px))`;
   return (
-    <div style={{ width: size, height: size }} className="relative">
+    <div style={{ width: size, height: size }} className="relative flex items-center justify-center">
+      {/* Outer Ring */}
       <div
         className="absolute inset-0 rounded-full"
         style={{
@@ -128,6 +129,21 @@ function GoldRing({ size, thickness }: { size: number; thickness: number }) {
           mask,
         }}
       />
+      
+      {/* Inner Logo Branding Medallion */}
+      <div className="absolute inset-[18px] rounded-full overflow-hidden bg-black flex items-center justify-center p-3.5 shadow-[inset_0_2px_6px_rgba(255,255,255,0.08),0_10px_30px_rgba(0,0,0,0.5)] select-none pointer-events-none">
+        <div className="relative w-full h-full">
+          <Image
+            src="/logo.png"
+            alt="Joy First Interiors Logo"
+            fill
+            sizes="180px"
+            className="object-contain"
+            style={{ filter: "invert(1) hue-rotate(180deg) brightness(1.6) saturate(1.6)" }}
+            priority
+          />
+        </div>
+      </div>
     </div>
   );
 }
@@ -142,7 +158,7 @@ function TravertineBlock({ size }: { size: number }) {
         boxShadow:
           "0 44px 72px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.5), inset -8px -8px 22px rgba(0,0,0,0.16)",
       }}
-      className="relative overflow-hidden rounded-[22px]"
+      className="relative overflow-hidden rounded-[22px] flex flex-col items-center justify-center text-center p-3"
     >
       <div
         className="absolute inset-0 opacity-40"
@@ -152,6 +168,15 @@ function TravertineBlock({ size }: { size: number }) {
         }}
       />
       <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-white/40 to-transparent" />
+      
+      <div className="relative z-10 flex flex-col items-center select-none">
+        <span className="font-display text-4xl font-extrabold leading-none tracking-tight text-[#5c4a30]">
+          20
+        </span>
+        <span className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.25em] text-[#705c43]">
+          Years
+        </span>
+      </div>
     </div>
   );
 }
@@ -166,7 +191,7 @@ function MarblePanel({ width, height }: { width: number; height: number }) {
         boxShadow:
           "0 52px 92px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.7)",
       }}
-      className="relative overflow-hidden rounded-[20px]"
+      className="relative overflow-hidden rounded-[20px] flex flex-col justify-start items-center pt-8 px-4"
     >
       <div
         className="absolute inset-0 opacity-50"
@@ -176,6 +201,10 @@ function MarblePanel({ width, height }: { width: number; height: number }) {
         }}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
+      
+      <p className="relative z-10 font-display text-center text-xs font-semibold tracking-wide text-[#3f3f46]/80 leading-relaxed max-w-[110px] select-none">
+        &ldquo;Details define the design&rdquo;
+      </p>
     </div>
   );
 }
@@ -269,33 +298,33 @@ export default function HeroSlider() {
         mvX.set(0);
         mvY.set(0);
       }}
-      className="relative min-h-screen overflow-hidden"
+      className="relative h-screen min-h-[680px] overflow-hidden"
     >
       {/* base gradient wash */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_120%_at_15%_10%,#17171b,#0e0e0e_55%,#0b0b0d_100%)]" />
       {/* volumetric brass glow behind the composition */}
       <div className="pointer-events-none absolute right-[-6%] top-[18%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(201,161,90,0.16),transparent_62%)] blur-2xl" />
 
-      <div className="container-max relative z-10 grid min-h-screen items-center gap-12 pb-24 pt-32 lg:grid-cols-[45fr_55fr] lg:gap-8 lg:pt-28">
+      <div className="container-max relative z-10 grid h-full items-center gap-6 pb-6 pt-28 lg:grid-cols-[45fr_55fr] lg:gap-8 lg:pt-32">
         {/* -------------------------- LEFT -------------------------- */}
         <motion.div style={{ y: reduced ? 0 : textY }}>
           <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } } }}>
-            <motion.p variants={enter} className="eyebrow mb-6">
+            <motion.p variants={enter} className="eyebrow mb-3">
               {slide.eyebrow}
             </motion.p>
 
             <motion.h1
               variants={enter}
-              className="font-display text-6xl font-bold leading-[0.9] tracking-tight text-ink-primary sm:text-7xl lg:text-8xl xl:text-[7rem]"
+              className="font-display text-4xl font-bold leading-[1.0] tracking-tight text-ink-primary sm:text-5xl lg:text-6xl xl:text-[4.5rem]"
             >
               {slide.headline}
             </motion.h1>
 
-            <motion.p variants={enter} className="mt-8 max-w-md text-lg leading-relaxed text-ink-muted">
+            <motion.p variants={enter} className="mt-4 max-w-md text-base leading-relaxed text-ink-muted">
               {slide.sub}
             </motion.p>
 
-            <motion.div variants={enter} className="mt-10 flex flex-wrap items-center gap-4">
+            <motion.div variants={enter} className="mt-6 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact"
                 className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-white/15 bg-white/[0.06] px-8 py-4 text-sm font-semibold uppercase tracking-wider text-ink-primary backdrop-blur-md transition-all duration-500 hover:border-accent/60 hover:shadow-[0_0_40px_rgba(201,161,90,0.35)]"
@@ -314,27 +343,45 @@ export default function HeroSlider() {
             </motion.div>
 
             {/* project statistics */}
-            <motion.div variants={enter} className="mt-14 flex gap-12">
-              {[stats[1], stats[3]].map((stat) => (
-                <div key={stat.label}>
-                  <p className="font-display text-3xl font-bold tracking-tight text-ink-primary">
-                    {stat.value}
-                    {stat.suffix}
-                  </p>
-                  <p className="mt-1 text-xs uppercase tracking-[0.18em] text-ink-muted">{stat.label}</p>
-                </div>
-              ))}
+            <motion.div 
+              variants={enter} 
+              className="mt-8 flex items-center gap-8 rounded-2xl border border-white/5 bg-white/[0.02] px-6 py-4.5 backdrop-blur-md w-fit hover:border-white/10 hover:bg-white/[0.04] transition-all duration-300 shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
+            >
+              <div className="flex flex-col">
+                <p className="font-display text-3xl font-extrabold tracking-tight text-accent">
+                  {stats[1].value}
+                  <span className="text-ink-primary">{stats[1].suffix}</span>
+                </p>
+                <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted">{stats[1].label}</p>
+              </div>
+              <div className="h-8 w-px bg-white/10" />
+              <div className="flex flex-col">
+                <p className="font-display text-3xl font-extrabold tracking-tight text-accent">
+                  {stats[3].value}
+                  <span className="text-ink-primary">{stats[3].suffix}</span>
+                </p>
+                <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted">{stats[3].label}</p>
+              </div>
             </motion.div>
 
             {/* material labels */}
-            <motion.div variants={enter} className="mt-10 flex flex-wrap gap-2.5">
+            <motion.div variants={enter} className="mt-6 flex flex-wrap gap-2.5">
               {materials.map((m) => (
                 <span
                   key={m.name}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-[11px] uppercase tracking-[0.16em] text-ink-muted"
+                  className="group inline-flex items-center gap-2.5 rounded-full border border-white/5 bg-white/[0.02] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-primary backdrop-blur-sm transition-all duration-300 hover:border-white/12 hover:bg-white/[0.06] hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)] cursor-default"
                 >
-                  <span className="h-3 w-3 rounded-full ring-1 ring-white/20" style={{ background: m.swatch }} />
-                  {m.name}
+                  <span 
+                    className="h-3 w-3 rounded-full ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-110" 
+                    style={{ 
+                      background: m.swatch,
+                      boxShadow: m.name === "Brushed Brass" ? "0 0 10px rgba(246,230,184,0.45)" : 
+                                 m.name === "Travertine" ? "0 0 10px rgba(236,227,212,0.3)" :
+                                 m.name === "Smoked Glass" ? "0 0 10px rgba(58,58,64,0.3)" : 
+                                 "0 0 10px rgba(244,242,238,0.3)"
+                    }} 
+                  />
+                  <span className="text-ink-muted transition-colors duration-300 group-hover:text-ink-primary">{m.name}</span>
                 </span>
               ))}
             </motion.div>
@@ -342,7 +389,7 @@ export default function HeroSlider() {
         </motion.div>
 
         {/* -------------------------- RIGHT ------------------------- */}
-        <div className="relative hidden h-[560px] w-full lg:block xl:h-[640px]">
+        <div className="relative hidden h-[450px] w-full lg:block xl:h-[530px]">
           {/* marble panel — deep back */}
           <FloatingLayer
             sx={sx} sy={sy} scroll={scrollYProgress} reduced={reduced}

@@ -10,7 +10,7 @@ export default function PageHero({
   sub?: string;
 }) {
   return (
-    <section className="section-y border-b border-border pt-40">
+    <section className="section-y pt-40">
       <div className="container-max">
         <RevealOnScroll>
           <p className="eyebrow mb-4">{eyebrow}</p>
