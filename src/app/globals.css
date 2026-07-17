@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+}
+
+* {
+  scrollbar-color: #2a2a2a #0e0e0e;
+}
+
+html {
+  background: #0e0e0e;
+}
+
+body {
+  @apply bg-bg-primary text-ink-primary font-body antialiased;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-accent;
+  }
+
+  .container-max {
+    @apply mx-auto max-w-container px-6 md:px-10;
+  }
+
+  .section-y {
+    @apply py-16 md:py-section-mobile lg:py-section-desktop;
+  }
+}

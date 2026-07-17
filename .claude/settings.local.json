@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(npx --yes create-next-app@14 . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack)",
+      "Bash(npx --yes create-next-app@14 . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack --skip-install)",
+      "Bash(rm -rf /c/Users/jioka/AppData/Local/Temp/claude/C--KARTHIKEYAN-TVK-Joyfirst/69ee005c-6d5b-4748-90a2-7388203e7468/scratchpad/joyfirst-site)",
+      "Read(//c/Users/jioka/AppData/Local/Temp/claude/C--KARTHIKEYAN-TVK-Joyfirst/69ee005c-6d5b-4748-90a2-7388203e7468/scratchpad/**)",
+      "Bash(npx --yes create-next-app@14 joyfirst-site --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack)",
+      "Bash(npm install *)",
+      "Bash(rm -rf src/app/fonts)",
+      "Bash(mkdir -p src/components/layout src/components/home src/components/projects src/components/team src/components/shared src/lib src/data)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3000/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3000/projects)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3000/contact)",
+      "Bash(taskkill //F //IM node.exe)",
+      "Bash(curl -s -o hvac3.jpg \"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&q=60\")",
+      "Bash(curl -s -o hvac4.jpg \"https://images.unsplash.com/photo-1592861956120-e524fc739696?w=300&q=60\")",
+      "Bash(curl -s -o hvac5.jpg \"https://images.unsplash.com/photo-1620331311520-246422fd82f9?w=300&q=60\")"
+    ]
+  }
+}
